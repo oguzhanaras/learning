@@ -1,0 +1,99 @@
+ADIM 02 — Fonksiyon
+Durum: Not Started (01 yeşil olunca)
+Çalıştır: npm run test:02
+
+Bu dosya yeter: sözdizimi + her fonksiyondan tam olarak ne isteniyor.
+Kod yok. Gövdeyi alistir.js'te sen yaz.
+
+Nasıl çalışır:
+
+- function ad(a, b) { return ... }  — bildirim. return yoksa undefined.
+- const ad = (a, b) => a + b;       — ok fonksiyon. tek ifade = örtük return.
+- (a, b) => { return a + b }        — süslü açtıysan return şart.
+- parametre sırayla gelir. default: function f(x = 0)
+- rest: function f(first, ...rest)  — rest bir dizi, kalanlar.
+- { width, height } = obje parametreyi parçalar.
+- fonksiyon değerdir: başka fonksiyona argüman gidebilir (times, pipe2).
+- yan etki = dışarıyı değiştirmek (console, global). bu adımda hesap dön; yazdırma.
+
+────────────────────────────────────────────────────────────────────────────────
+İstenen
+
+applyDiscount(price, percent)
+  Ne: fiyattan yüzde indirim.
+  Dön: indirimli fiyat. percent 0–100 DIŞIYSA price aynen (indirim yok).
+       0 ve 100 geçerli: %0 → aynı fiyat, %100 → 0.
+  Örnek:
+    applyDiscount(100, 10)  → 90
+    applyDiscount(100, 0)   → 100
+    applyDiscount(100, 100) → 0
+    applyDiscount(100, -1)  → 100
+    applyDiscount(100, 101) → 100
+
+withDefault(value, fallback)
+  Ne: değer yoksa yedeği kullan.
+  Dön: value null VEYA undefined ise fallback, değilse value.
+  Tuzak: 0, '', false "yok" DEĞİL — geçerli değer, olduğu gibi dön.
+         == null yazmak 0'ı da yutar; === kullan.
+  Örnek:
+    withDefault(null, 5)      → 5
+    withDefault(undefined, 5) → 5
+    withDefault(0, 5)         → 0
+    withDefault('', 'x')      → ''
+    withDefault(false, true)  → false
+    withDefault('a', 'b')     → 'a'
+
+pickFirst(a, b, c)
+  Ne: soldan sağa ilk "gerçekten var olan" değeri al.
+  Dön: null/undefined OLMAYAN ilk argüman. Üçü de yoksa undefined.
+  0 ve '' geçerli — onları atlama.
+  Örnek:
+    pickFirst(null, 0, 2)            → 0
+    pickFirst(undefined, null, 'a')  → 'a'
+    pickFirst(1, 2, 3)               → 1
+    pickFirst(null, undefined, null) → undefined
+
+times(n, fn)
+  Ne: fn'i n kez çağır, her çağrının sonucunu diziye koy.
+  Çağrı: fn(0), fn(1), …, fn(n-1)
+  Dön: sonuç dizisi. n < 1 ise [] (fn hiç çağrılmaz).
+  Örnek:
+    times(3, (i) => i * 2) → [0, 2, 4]
+    times(0, (i) => i)     → []
+    times(-2, (i) => i)    → []
+    times(4, () => { ... })  → fn tam 4 kez çalışır
+
+pipe2(f, g)
+  Ne: iki fonksiyonu boru gibi bağla. ÖNCE f, SONRA g.
+  Dön: YENİ bir fonksiyon. o fonksiyon x alınca g(f(x)) döner.
+       pipe2 kendisi henüz hesap yapmaz; "hazır makine" verir.
+  Örnek:
+    double = n => n * 2,  inc = n => n + 1
+    pipe2(double, inc)(3) → 7    // önce 3*2=6, sonra 6+1=7
+    pipe2(inc, double)(3) → 8    // önce 3+1=4, sonra 4*2=8
+  Sıra önemli: soldaki önce çalışır.
+
+area(rect)
+  Ne: dikdörtgen alanı. rect = { width, height }
+  Dön: width * height
+  Örnek:
+    area({ width: 3, height: 4 })  → 12
+    area({ width: 0, height: 10 }) → 0
+
+formatName(first, last, opts)
+  Ne: 'Ad Soyad' stringi kur.
+  opts yoksa veya opts.upper false → 'Ada Lovelace'
+  opts.upper true → 'ADA LOVELACE'
+  3. parametre gelmezse çökme — default { upper: false }
+  Örnek:
+    formatName('Ada', 'Lovelace')                   → 'Ada Lovelace'
+    formatName('Ada', 'Lovelace', { upper: true })  → 'ADA LOVELACE'
+    formatName('Ada', 'Lovelace', { upper: false }) → 'Ada Lovelace'
+
+────────────────────────────────────────────────────────────────────────────────
+Kabul: test:02 yeşil. times ve pipe2'yi bakmadan yazabilmek.
+
+Takılınca:
+- withDefault: value == null hem null hem undefined yakalar; 0'ı da yakalar — === kullan.
+- pipe2 iki kademe: dış fonksiyon f ve g'yi kapatır, iç fonksiyon x alır.
+- formatName 3. parametre gelmezse çökmesin: (first, last, { upper = false } = {})

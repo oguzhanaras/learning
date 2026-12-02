@@ -1,0 +1,110 @@
+ADIM 05 — Dizi işlem
+Durum: Not Started
+Çalıştır: npm run test:05
+
+Bu dosya yeter: sözdizimi + her fonksiyondan tam olarak ne isteniyor.
+Kod yok. Gövdeyi alistir.js'te sen yaz.
+mapManual / filterManual / reduceManual içinde .map .filter .reduce YOK (for yaz).
+Sonrakilerde serbest.
+
+Nasıl çalışır:
+
+- map: her elemandan yeni değer, AYNI uzunlukta yeni dizi. fn(item, index) çağır.
+- filter: koşulu geçenler, uzunluk kısalabilir.
+- reduce: biriktirici. (acc, x) => yeniAcc, başlangıç değeri şart bu adımda.
+- Üçünü ÖNCE kendin yaz (for). Sonra unique ve sonrakilerde .map/.filter/.reduce veya for serbest.
+- unique: ilk görülen kalsın, sıra bozulmasın.
+- groupBy: keyFn(x) → anahtar, değer = o anahtarın eleman dizisi (düz obje).
+- chunk: size'lık dilimler, son dilim kısa kalabilir. size < 1 → []
+- flatten1: bir seviye. [1, [2, 3], 4] → [1, 2, 3, 4]. iç içe [2, [3]] ikinci seviye kalır.
+- Array.isArray ile dizi mi bak.
+
+────────────────────────────────────────────────────────────────────────────────
+İstenen
+
+mapManual(arr, fn)
+  Ne: her elemanı fn ile çevir, AYNI uzunlukta yeni dizi.
+  Çağrı: fn(eleman, index) — index de ver (test kullanıyor).
+  Dön: yeni dizi. boş → []
+  Örnek:
+    mapManual([1, 2, 3], x => x * 2)       → [2, 4, 6]
+    mapManual([], x => x)                  → []
+    mapManual(['a', 'b'], (x, i) => x + i) → ['a0', 'b1']
+
+filterManual(arr, fn)
+  Ne: fn'i true dönenleri tut, diğerlerini at. uzunluk kısalabilir.
+  Dön: yeni dizi. hiçbiri geçmezse []
+  Örnek:
+    filterManual([1, 2, 3, 4], x => x % 2 === 0) → [2, 4]
+    filterManual([1, 3], x => x % 2 === 0)       → []
+
+reduceManual(arr, fn, init)
+  Ne: biriktir. acc = init ile başla; her x için acc = fn(acc, x); en sonda acc.
+  Boş dizide fn çalışmaz, init'i olduğu gibi dön.
+  Örnek:
+    reduceManual([1, 2, 3], (acc, x) => acc + x, 0)         → 6
+    reduceManual([], (acc, x) => acc + x, 10)               → 10
+    reduceManual(['a', 'b'], (acc, x) => acc.concat(x), []) → ['a', 'b']
+
+unique(arr)
+  Ne: tekrarları at, İLK görülen kalsın, sıra bozulmasın.
+  Dön: yeni dizi.
+  Örnek:
+    unique([1, 2, 1, 3, 2]) → [1, 2, 3]
+    unique([])              → []
+    unique(['a', 'a', 'a']) → ['a']
+
+groupBy(arr, keyFn)
+  Ne: elemanları kovaya ayır. kova adı = keyFn(x).
+  Dön: düz obje. değer = o kovadaki elemanların dizisi (orijinal nesneler, sıra korunur).
+  boş dizi → {}
+  Örnek:
+    items = [{ t:'a', n:1 }, { t:'b', n:2 }, { t:'a', n:3 }]
+    groupBy(items, x => x.t)
+      .a → n'si 1 ve 3 olan iki nesne
+      .b → n'si 2 olan bir nesne
+
+chunk(arr, size)
+  Ne: diziyi size'lık dilimlere böl. son dilim kısa kalabilir.
+  Dön: dizi-dizisi. size < 1 → []. boş arr → []
+  Örnek:
+    chunk([1, 2, 3, 4, 5], 2) → [[1, 2], [3, 4], [5]]
+    chunk([1, 2, 3], 3)       → [[1, 2, 3]]
+    chunk([1, 2, 3], 5)       → [[1, 2, 3]]    // size diziden büyük: tek dilim
+    chunk([1, 2], 0)          → []
+    chunk([1, 2], -1)         → []
+    chunk([], 2)              → []
+
+pluck(arr, key)
+  Ne: nesne dizisinden her birinin key alanını al.
+  Dön: değer dizisi. o anahtar yoksa o sırada undefined (atla değil, yer tut).
+  Örnek:
+    pluck([{ a: 1 }, { a: 2 }], 'a') → [1, 2]
+    pluck([{ a: 1 }, {}], 'a')       → [1, undefined]
+    pluck([], 'a')                   → []
+
+indexBy(arr, key)
+  Ne: nesne dizisini objeye çevir: anahtar = nesne[key], değer = nesnenin kendisi.
+  Aynı anahtar tekrar gelirse SON görülen kazanır.
+  Örnek:
+    rows = [{ id:'a', n:1 }, { id:'b', n:2 }, { id:'a', n:9 }]
+    indexBy(rows, 'id')
+      .a.n → 9    (ilk a ezildi)
+      .b.n → 2
+
+flatten1(arr)
+  Ne: bir seviye düzleştir. iç dizi açılır, onun içindeki dizi AÇILMAZ.
+  Array.isArray ile dizi mi bak.
+  Örnek:
+    flatten1([1, [2, 3], 4])   → [1, 2, 3, 4]
+    flatten1([1, [2, [3]], 4]) → [1, 2, [3], 4]    // [3] ikinci seviye, kalır
+    flatten1([])               → []
+    flatten1([1, 2])           → [1, 2]
+
+────────────────────────────────────────────────────────────────────────────────
+Kabul: test:05 yeşil. mapManual'ı bakmadan yazmak.
+
+Takılınca:
+- reduceManual: acc = init, her x'te acc = fn(acc, x), en sonda acc.
+- unique: Set veya görülenleri {} ile tut.
+- groupBy: kova yoksa [] aç, push.

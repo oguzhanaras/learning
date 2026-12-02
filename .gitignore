@@ -1,6 +1,1 @@
-.cursor/
-.claude/
-.aider*
-.windsurf/
-.vscode/
-.idea/
+node_modules/

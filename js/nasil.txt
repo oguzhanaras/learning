@@ -1,0 +1,27 @@
+NASIL ÇALIŞILIR
+
+Tek iş: js/NN-.../alistir.js içindeki fonksiyonları SEN yaz.
+Çözüm bu repoda yok. Testler bekçi — yeşil = o adım bitti.
+
+Her adım klasörü aynı:
+  gorev.txt       sözdizimi + tam olarak ne isteniyor
+  alistir.js      sen doldur
+  alistir.test.js bekçi (elleme)
+
+1. kod.txt → Bir Sonraki Odak (şimdi Adım 01)
+2. o klasördeki gorev.txt oku (yazmadan önce, ezberleme)
+3. alistir.js aç, throw satırını sil, gövdeyi yaz
+4. npm run test:01  (adım numarası değişir; tüm adımlar: npm test)
+5. kırmızıysa debug et, yeşile çek
+6. ertesi gün AYNI fonksiyonları bakmadan yeniden yaz (yeni dosya / kağıt)
+
+Kural:
+- AI yok. 30 dk takıl, sonra ipucu iste — tam çözüm alma.
+- Günde 2–4 fonksiyon. Bir adımı 1 günde bitirmek zorunda değilsin.
+- Sonraki adıma test yeşil olmadan geçme.
+- Bakılan yer: o adımın gorev.txt. Gerekirse MDN (kopyala-yapıştırma).
+- Ayrı tutorial açma.
+
+Node 18+ olsun. İlk kez:
+  node -v
+  npm run test:01

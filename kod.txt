@@ -1,0 +1,126 @@
+Hat: Kod (JS) — sözdizimi, fonksiyon, sonra algoritma
+
+Durum: In Progress
+Öncelik: P0
+Son Güncelleme: 2026-08-24
+Bir Sonraki Odak: Adım 01 — js/01-deger-akis/  (add → isEven → max2 → clamp → letterGrade)
+
+Bu hat bilgi katmanlarının (1–5) YERİNE geçmez; onları koda döker.
+Katman 5 Paused. Bu hat Faz A bitmeden bilgi hattına dönme.
+
+Hedef:
+- JS sözdizimini bakmadan yazmak (kod hafızası).
+- Kafadaki çözümü imza + gövdeye çevirebilmek.
+- İlerleyince Katman 3–4 pattern'lerini boş dosyadan üretebilmek.
+
+Kabul (hat Done değil, faz Done):
+- Faz A: 01–06 testleri yeşil; her adımdan 3 fonksiyonu ertesi gün bakmadan yeniden yazmak.
+- Faz B: closure / JSON / async'i küçük fonksiyonda kullanmak.
+- Faz C: easy pattern sorusunda yaklaşım 2 dk, kod ~20 dk.
+- Faz D: 1 backend parçası (cache veya retry veya in-memory repo) testle geçmek.
+
+---
+
+Günlük seans (60–75 dk)
+
+  10 dk  Dünün fonksiyonlarını bakmadan yeniden yaz
+  40 dk  Bugünün 2–4 fonksiyonu (alistir.js + test)
+  10 dk  Aynı kodu sadeleştir — yeni özellik yok
+   5 dk  harita Kısa Çalışma Notu: ne takıldı, hangi sözdizimine bakıldı
+
+Haftada 5 gün. 6. gün yok. Teori okumak ödül, asıl iş değil.
+
+Kural:
+- AI'sız yaz. 30 dk sonra ipucu, tam çözüm yok.
+- Bakılan yer: o adımın gorev.txt (sözdizimi + tam istenen). Gerekirse MDN (kopyala-yapıştırma).
+- Test kırmızıysa tahmin etme — log / küçük girdi ile izle.
+- Yeşil = o fonksiyon bitti; adım = o klasörün tüm testleri yeşil.
+- Sonraki adıma erken geçme.
+
+Dil:
+- Faz A–B: düz JS (sıfır sürtünme, `node --test`).
+- Faz C'den itibaren TS eklenebilir (eski Dil Kararı). Şimdilik JS sabit.
+
+Çalıştırma: js/nasil.txt
+
+---
+
+FAZ A — JS temeli (şimdi; klasörler hazır)
+
+Her adım: gorev.txt (sözdizimi + tam istenen) + alistir.js (sen doldur) + test.
+
+01  Değer, değişken, akış     js/01-deger-akis/
+    let/const, ===, if/else, for/while, return
+    Yaz: add, isEven, max2, clamp, letterGrade, sumTo, countOdds, repeatString, absolute, fizzBuzz
+
+02  Fonksiyon                 js/02-fonksiyon/
+    bildirim / ok fonksiyon, parametre, default, rest, destructure, return vs yan etki
+    Yaz: applyDiscount, withDefault, pickFirst, times, pipe2, area, formatName
+
+03  Dizi                      js/03-dizi/
+    index, length, push/pop, for vs for...of, kopya vs aynı referans
+    Yaz: last, penultimate, includesManual, sumArray, cloneArray, pushAll, withoutIndex, reverseCopy
+
+04  Obje ve referans          js/04-obje-referans/
+    Katman 2'yi koda dök: primitive kopyalanır, obje paylaşılır
+    Yaz: get, setClone, keysManual, countOwnKeys, mergeShallow, shallowEqual, pickKeys
+
+05  Dizi işlem                js/05-dizi-islem/
+    map/filter/reduce'u ÖNCE kendin yaz, sonra onlarla küçük araçlar
+    Yaz: mapManual, filterManual, reduceManual, unique, groupBy, chunk, pluck, indexBy, flatten1
+
+06  Map, Set, yığın, kuyruk   js/06-map-set-yigin/
+    Katman 3 yapıları JS'te
+    Yaz: uniqueSet, frequency, hasOverlap, firstDuplicate, Stack, Queue
+
+Faz A bitti sayılır: test:01 … test:06 yeşil + 06'dan Stack/Queue'yu bakmadan yazmak.
+
+---
+
+FAZ B — Dil derinliği (klasör yok; A bitince açılır)
+
+07  String — palindrome, reverse, countChars, splitWords
+08  Kapsam ve closure — makeCounter, once, withPrefix
+09  Hata ve JSON — parseSafe; own property vs prototip (calisma.txt Konu 1'i KODLA)
+10  Async — delay, retry, sequentialMap vs parallelMap (event loop bilgisi koda)
+
+---
+
+FAZ C — Algoritma (Katman 4'ü yazarak; B bitince)
+
+11  Two pointer + sliding window
+12  Hash map problemleri (Two Sum, duplicate, anagram)
+13  Stack / Queue problemleri (parantez, kuyruk simülasyonu)
+14  Recursion (base case + küçült; call stack)
+15  Binary search
+16  BFS / DFS (dizi-ağaç veya grid)
+
+Protokol (her soru):
+  1. 3–4 cümle Türkçe yaklaşım
+  2. imza
+  3. çalıştırmadan gövde
+  4. kendi kenarların: [], tek eleman, hepsi aynı
+  5. 30 dk sonra ipucu
+
+Hedef eşik (eski Dil Kararı): ~30 easy + ~20 medium düşüncesi Faz C–D'de.
+
+---
+
+FAZ D — Daha zor + iş kodu
+
+17  Medium karışık
+18  Sistem bilgisini yaz: in-memory repo, cache-aside+TTL, retry+timeout, token bucket
+    Konu 1'i (getter vs JSON) küçük bir testle yeniden üret
+
+---
+
+Adım bitince (3–4 satır, haritadaki şablon)
+
+- Tarih:
+- Hat: Kod
+- Bugun Neye Baktim:
+- Ne Anladim / Nerede Kaldim:
+- Sonraki Adım:
+- Durum:
+
+Sonraki Adım = kod.txt'teki Bir Sonraki Odak ile aynı tut.

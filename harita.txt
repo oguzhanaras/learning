@@ -2,6 +2,25 @@ Donanım zihinsel modeli netleştikçe veri yapıları, tasarım prensipleri ve 
 
 ---
 
+ŞU AN (2026-08-24)
+
+Hat: Kod (JS) — In Progress
+Adım: 01 — Değer, değişken, akış
+Klasör: js/01-deger-akis/
+Çalıştır: npm run test:01
+Plan: kod.txt   Nasıl: js/nasil.txt
+Bilgi 1–4: Done
+Katman 5: Paused (GC, HTTP/2–3, buffer/stream, calisma.txt Konu 1–3 bekliyor)
+
+Kural: boş dosyaya sen yaz, AI yok, test yeşil olunca ertesi gün ezbere tekrar.
+Aynı anda tek hat In Progress.
+
+İki hat:
+- Bilgi (Katman 1–5) — neden / sistem. 1–4 bitti, 5 duraklatıldı.
+- Kod (JS) — sözdizimi, fonksiyon, sonra algoritma. Asıl odak.
+
+---
+
 **Harita: Temelden Yukarı, 5 Katman**
 
 ---
@@ -127,10 +146,10 @@ Veri yapılarını tanıdıktan sonra, üzerlerinde çalışan temel kalıplar.
 
 **Katman 5 — Sistem Düşüncesi (Mimari Bağlam)**
 
-Durum: In Progress
+Durum: Paused
 Öncelik: P2
-Son Güncelleme: 2026-08-19
-Bir Sonraki Odak: Garbage Collection (ayrı başlık) — sonra Ağ kalan (HTTP/1.1→2→3, buffer/stream) — sonra calisma.txt Konu 1-3
+Son Güncelleme: 2026-08-24
+Bir Sonraki Odak: — (Kod hattı Faz A bitince: GC, sonra HTTP/1.1→2→3, buffer/stream, calisma.txt Konu 1–3)
 
 Hedef:
 - Backend sistem kararlarını bilinçli verebilmek (neden bu teknoloji, neden bu yaklaşım).
@@ -262,9 +281,10 @@ Service'i SRP ile böl.
 
 **Katman 5 — Ağ & İşletim Sistemi Temelleri (Donanıma Yakın Sistem Düşüncesi)**
 
-Durum: In Progress (A/Ağ ana hattı 2026-07-10; B process/thread + blocking I/O 2026-08-19; kalan: HTTP sürümleri, FD derinliği, buffer/stream)
+Durum: Paused (A/Ağ ana hattı 2026-07-10; B process/thread + blocking I/O 2026-08-19; kalan: HTTP sürümleri, FD derinliği, buffer/stream)
 Öncelik: P2
 Eklenme: 2026-07-10
+Son Güncelleme: 2026-08-24 (Kod hattı için duraklatıldı)
 
 Neden: "Bağlantı açmak pahalı", "socket", "havuz tükenmesi", "handshake" gibi kavramlar
 çalışırken sürekli çıkıyor. Bunlar donanıma/işletim sistemine yakın "sistem düşüncesi"
@@ -294,6 +314,43 @@ zaten öğrendiğin bir şeye bağlanıyor.
 
 ---
 
+**Hat: Kod (JS)**
+
+Durum: In Progress
+Öncelik: P0
+Son Güncelleme: 2026-08-24
+Bir Sonraki Odak: Adım 01 — js/01-deger-akis/ (add, isEven, max2, clamp, letterGrade)
+
+Bu hat bilgi katmanlarının üstüne biner: anladığını yaz. Detay plan `kod.txt`, egzersiz `js/` (her adımın gorev.txt).
+
+Hedef:
+- JS sözdizimini bakmadan yazmak.
+- Kafadaki çözümü fonksiyona dökmek.
+- Katman 3–4 pattern'lerini boş dosyadan üretebilmek (Faz C).
+
+Kabul (faz faz):
+- Faz A (01–06) testleri yeşil; dünün 3 fonksiyonunu bakmadan yeniden yazmak.
+- Faz B: closure / JSON / async küçük fonksiyonda.
+- Faz C: easy'de yaklaşım 2 dk, kod ~20 dk.
+- Faz D: cache veya retry veya in-memory repo, testle yeşil.
+
+Faz A — Temel (klasörler hazır)
+01 değer-akış · 02 fonksiyon · 03 dizi · 04 obje-referans · 05 dizi-işlem · 06 map-set-yığın
+
+Faz B — Dil (A bitince açılır)
+07 string · 08 closure · 09 hata-json · 10 async
+
+Faz C — Algoritma (Katman 4'ü yazarak)
+11 two-pointer/window · 12 hash · 13 stack-queue · 14 recursion · 15 binary search · 16 BFS/DFS
+
+Faz D — Zor + iş kodu
+17 medium · 18 repo/cache/retry
+
+Kural: AI'sız. Günde 2–4 fonksiyon. `npm run test:NN`. Ertesi gün ezbere tekrar.
+Katman 5 bu hat duraklatıldığı sürece açılmaz.
+
+---
+
 **Kısa Çalışma Notu (Opsiyonel)**
 
 Kural:
@@ -302,7 +359,7 @@ Kural:
 
 Şablon:
 - Tarih:
-- Katman:
+- Katman / Hat:
 - Bugun Neye Baktim:
 - Ne Anladim / Nerede Kaldim:
 - Sonraki Adım:
@@ -452,24 +509,32 @@ Notlar:
   Sonraki Adım: Garbage Collection (ayrı başlık) — sonra Ağ kalan (HTTP/1.1→2→3, buffer/stream) — sonra calisma.txt Konu 1-3.
   Durum: In Progress
 
+- Tarih: 2026-08-24
+  Katman: Hat Kod (JS)
+  Bugun Neye Baktim: Darboğaz kod üretimi olduğu için Katman 5 Paused. Kod hattı açıldı: kod.txt + js/01–06 iskelet (sen dolduracaksın). Faz A temel JS, sonra dil, sonra algoritma.
+  Ne Anladim / Nerede Kaldim: Bilgi 1–4 Done, 5 durdu. Sıradaki iş Adım 01 fonksiyonlarını yazmak.
+  Sonraki Adım: js/01-deger-akis/ — add, isEven, max2, clamp, letterGrade. npm run test:01
+  Durum: In Progress
+
 ---
 
-**Calisma Tarzi Notu (2026-05-17)**
+**Calisma Tarzi Notu (2026-05-17, güncelleme 2026-08-24)**
 
 - Konular yuzeysel/sezgisel sekilde isleniyor; akademik derinlik istenmiyor.
-- Asil hedef: algoritma problem cozme + sistem tasarimi.
+- Uzun vadeli hedef: algoritma problem cozme + sistem tasarimi.
+- Şu anki darboğaz kod üretimi: sözdizimi kası + kafadaki çözümü yazmak. Bilgi hattı (Katman 5) duraklatıldı.
 - Veri yapilari ve algoritma patternlerinde "ne zaman akla gelir, kabaca nasil calisir, Big-O su nedir" yeterli.
-- Derinlik problem cozerken kendiliginden gelir — sirf calisma asamasinda zorlama yok.
-- Katman 5'te (sistem dusuncesi) daha fazla zaman ayirmak mantikli, cunku asil hedef oraya yakin.
+- Derinlik problem YAZARKEN gelir — Kod hattı Faz C bunun için var.
+- Teori okumak ödül; seansın asıl işi `alistir.js`.
 
 ---
 
 **Dil Karari (Algoritma Calismasi)**
 
-- Algoritma calismalari **JavaScript / TypeScript** ile yapilacak.
-- TS tercih edilir (tip disiplini icin), saf JS degil.
+- Kod hattı Faz A–B: düz **JavaScript** (sıfır sürtünme, `node --test`).
+- Faz C'den itibaren TypeScript eklenebilir (tip disiplini). Şimdilik JS sabit.
 - Kural: AI'siz yaz. Cozemedigin yerde once 30 dk kendin dene, sonra ipucu iste — tam cozum aldirma.
-- Tetik: LeetCode'da belirli bir esige ulasinca (orn. 30 easy + 20 medium) veya is aramaya baslayinca baska bir dile gecis degerlendirilecek. Su an icin JS/TS sabit.
+- Tetik: ~30 easy + ~20 medium (Faz C–D) veya is aramaya baslayinca baska dil degerlendirilir.
 
 ---
 
@@ -549,10 +614,11 @@ Backlog (örnek):
 
 **Calisma Mantigi (Minimal)**
 
-- Her zaman tek bir katmani `In Progress` tut.
-- Calisma basinda sadece `Bir Sonraki Odak` satirini belirle.
-- Calisma sonunda isterse 3-4 satirlik `Kisa Calisma Notu` ekle.
+- Her zaman tek bir hat `In Progress` (şimdi: Kod). Katman 5 Paused.
+- Calisma basinda sadece `Bir Sonraki Odak` satirini belirle (harita ŞU AN + kod.txt).
+- Calisma sonunda 3-4 satirlik `Kisa Calisma Notu` ekle.
 - Yeni bir konu ciktiysa `Backlog`a tek satir olarak at.
-- Bir katmanin kabul kriterleri tamamlaninca `Done` yapip sonraki katmana gec.
+- Bir adımın testleri yeşil + ertesi gün ezbere tekrar → sonraki adıma geç.
+- Faz A bitince Faz B; bilgi hattına (Katman 5) Kod hattı duraklatılınca dön.
 
 ---

@@ -1,0 +1,96 @@
+ADIM 03 — Dizi
+Durum: Not Started
+Çalıştır: npm run test:03
+
+Bu dosya yeter: sözdizimi + her fonksiyondan tam olarak ne isteniyor.
+Kod yok. Gövdeyi alistir.js'te sen yaz.
+
+Nasıl çalışır:
+
+- dizi = sıralı kutu. arr[0] ilk, arr[arr.length - 1] son. boşsa [i] → undefined.
+- length kutu sayısı. push sona ekler, pop sondan alır (ikisi de diziyi DEĞİŞTİRİR).
+- for (let i = 0; i < arr.length; i++) — index lazımsa.
+- for (const x of arr) — sadece değer lazımsa. for...in KULLANMA (index string + prototip).
+- atama: const b = a  aynı dizi (referans). kopya için yeni dizi kur.
+- slice / spread sonra serbest; includesManual'da .includes YASAK.
+- reverseCopy orijinali ters çevirmesin (.reverse diziyi yerinde bozar).
+
+────────────────────────────────────────────────────────────────────────────────
+İstenen
+
+last(arr)
+  Ne: dizinin son elemanı.
+  Dön: son kutu. boş dizi → undefined
+  Örnek:
+    last([1, 2, 3]) → 3
+    last(['a'])     → 'a'
+    last([])        → undefined
+
+penultimate(arr)
+  Ne: sondan bir önceki eleman.
+  Dön: o eleman. length < 2 ise undefined (tek eleman veya boş).
+  Örnek:
+    penultimate([1, 2, 3]) → 2
+    penultimate([1])       → undefined
+    penultimate([])        → undefined
+
+includesManual(arr, x)
+  Ne: dizide x var mı, kendin ara.
+  Dön: true / false. karşılaştırma ===. boş dizi → false.
+  Yasak: arr.includes
+  Örnek:
+    includesManual([1, 2, 3], 2) → true
+    includesManual([1, 2, 3], 4) → false
+    includesManual([], 1)        → false
+    includesManual([0], 0)       → true
+
+sumArray(arr)
+  Ne: sayı dizisinin toplamı.
+  Dön: toplam. boş → 0
+  Örnek:
+    sumArray([1, 2, 3]) → 6
+    sumArray([])        → 0
+    sumArray([-1, 1])   → 0
+
+cloneArray(arr)
+  Ne: aynı değerler, FARKLI kutu (yeni dizi).
+  Dön: yeni dizi. cloneArray(a) !== a olmalı.
+       kopyayı değiştirince orijinal aynı kalsın.
+  Örnek:
+    a = [1, 2, 3], b = cloneArray(a)
+    b → [1, 2, 3], b !== a
+    b.push(4) sonrası a hâlâ [1, 2, 3]
+
+pushAll(target, items)
+  Ne: items'taki her elemanı target'ın SONUNA ekle (target'ı DEĞİŞTİR).
+  Dön: target'ın KENDİSİ (yeni dizi değil). result === target olmalı.
+  Örnek:
+    target = [1], pushAll(target, [2, 3]) → [1, 2, 3] ve aynı referans
+    pushAll([1], []) → [1]
+
+withoutIndex(arr, i)
+  Ne: i. kutuyu at, gerisini YENİ dizide ver. orijinal değişmesin.
+  i geçersizse (i < 0 veya i >= length) → orijinalin kopyası (yine yeni dizi).
+  Örnek:
+    a = [10, 20, 30]
+    withoutIndex(a, 1)  → [10, 30]     a hâlâ [10, 20, 30]
+    withoutIndex(a, 0)  → [20, 30]
+    withoutIndex(a, 2)  → [10, 20]
+    withoutIndex(a, -1) → [10, 20, 30] (kopya, a !== sonuç)
+    withoutIndex(a, 99) → [10, 20, 30]
+    withoutIndex([], 0) → []
+
+reverseCopy(arr)
+  Ne: ters sırada YENİ dizi. orijinal aynı kalsın.
+  Örnek:
+    a = [1, 2, 3], reverseCopy(a) → [3, 2, 1], a hâlâ [1, 2, 3]
+    reverseCopy([])  → []
+    reverseCopy([7]) → [7]
+
+────────────────────────────────────────────────────────────────────────────────
+Kabul: test:03 yeşil. clone vs pushAll farkını bir cümleyle söyleyebilmek.
+
+Takılınca:
+- last: length 0 ayrı.
+- cloneArray: [] kur, for ile push — veya [...arr] / arr.slice().
+- withoutIndex: i < 0 veya i >= length → kopya.

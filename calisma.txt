@@ -3,6 +3,8 @@
 Amaç: `harita.txt` yol haritasıdır, kısa tutulur. Bu dosya ise tek tek konuların
 uzun/detaylı işlenmiş hâlini tutar. Haritadaki bir başlık burada açılır.
 
+Kod hattı (yazma antrenmanı) burada değil: `kod.txt` + `js/`.
+
 ════════════════════════════════════════════════════════════════════════════════
 
 KONU 1 — Prototip Zinciri ve JSON.stringify Sınırı

@@ -1,0 +1,157 @@
+ADIM 01 — Değer, değişken, akış
+Durum: In Progress
+Çalıştır: npm run test:01
+
+Bu dosya yeter: sözdizimi + her fonksiyondan tam olarak ne isteniyor.
+Kod yok. Gövdeyi alistir.js'te sen yaz.
+
+Nasıl çalışır (yazmadan önce oku, ezberleme):
+
+- let değişir. const aynı bağa yeni atama almaz (nesnenin içi ayrı konu, Adım 04).
+- number / string / boolean / null / undefined. typeof null === 'object' (dil tuzağı, ezberle).
+- === değer+tip. == kullanma.
+- falsy: false, 0, '', null, undefined, NaN. if (n) sıfırda girmez — 0 geçerli sayıysa ayrı kontrol.
+- if / else if / else. Koşullar yukarıdan ilk eşleşende durur.
+- for (let i = 0; i < n; i++) — n kez, i = 0 … n-1.
+- while (koşul) { ... } — koşulu içeride bozmazsan sonsuz döngü.
+- return değeri dışarı verir. Yazmazsan fonksiyon undefined döner.
+- Math.max / Math.abs / String.repeat YASAK bu adımda — if ve döngü yaz.
+
+────────────────────────────────────────────────────────────────────────────────
+İstenen (sırayla, günde 2–4)
+
+add(a, b)
+  Ne: iki sayıyı topla.
+  Dön: a + b
+  Örnek:
+    add(2, 3)  → 5
+    add(-1, 1) → 0
+    add(0, 0)  → 0
+
+isEven(n)
+  Ne: n çift mi?
+  Dön: true / false
+  Kural: 0 çift. Negatifte de aynı: -4 çift, -3 tek.
+  Örnek:
+    isEven(0)  → true
+    isEven(2)  → true
+    isEven(3)  → false
+    isEven(-4) → true
+    isEven(-3) → false
+
+max2(a, b)
+  Ne: iki sayıdan büyüğü.
+  Dön: büyük olan. eşitse o değer.
+  Yasak: Math.max
+  Örnek:
+    max2(3, 8)   → 8
+    max2(8, 3)   → 8
+    max2(5, 5)   → 5
+    max2(-1, -4) → -1    (negatiflerde büyük = daha az negatif)
+
+clamp(n, min, max)
+  Kelime: clamp = kıstır / aralığa hapset.
+  Bir sayıyı [min, max] dışına çıkarma. Ses düğmesi 0–10 gibi:
+  -2 verenin sesi 0, 15 verenin sesi 10, 5 verenin sesi 5.
+
+  Üç durum (min ve max DAHİL — sınır da içeride):
+    n < min       → min
+    n > max       → max
+    min ≤ n ≤ max → n
+
+  Dön: her zaman min ile max arasında bir sayı (sınırlar dahil).
+  Yasak: Math.min / Math.max. iki if yeter.
+  Örnek:
+    clamp(5,  0, 10) → 5     // içeride, dokunma
+    clamp(-2, 0, 10) → 0     // altın altında → 0
+    clamp(15, 0, 10) → 10    // üstün üstünde → 10
+    clamp(0,  0, 10) → 0     // tam alt sınır = içeride
+    clamp(10, 0, 10) → 10    // tam üst sınır = içeride
+
+letterGrade(score)
+  Ne: sayı notu harfe çevir.
+  Dön: 'A' | 'B' | 'C' | 'D' | 'F' | null
+  Aralık:
+    90–100 → 'A'
+    80–89  → 'B'
+    70–79  → 'C'
+    60–69  → 'D'
+    0–59   → 'F'
+    score < 0 veya score > 100 → null
+  Örnek:
+    letterGrade(100) → 'A'
+    letterGrade(90)  → 'A'
+    letterGrade(89)  → 'B'
+    letterGrade(80)  → 'B'
+    letterGrade(70)  → 'C'
+    letterGrade(60)  → 'D'
+    letterGrade(59)  → 'F'
+    letterGrade(0)   → 'F'
+    letterGrade(-1)  → null
+    letterGrade(101) → null
+  Sıra: önce 0–100 dışı → null, sonra yüksek nottan aşağı bak.
+
+sumTo(n)
+  Ne: 1 + 2 + … + n topla.
+  Dön: toplam. n < 1 ise 0 (0 ve negatif dahil).
+  Örnek:
+    sumTo(0)  → 0
+    sumTo(-3) → 0
+    sumTo(1)  → 1
+    sumTo(4)  → 10    // 1+2+3+4
+
+countOdds(from, to)
+  Ne: from ile to arası (ikisi de DAHİL) kaç tane tek sayı var.
+  Dön: adet. to < from ise 0 — ters aralık yok.
+  Örnek:
+    countOdds(1, 5) → 3    // 1, 3, 5
+    countOdds(2, 2) → 0    // 2 çift
+    countOdds(3, 3) → 1    // 3 tek
+    countOdds(5, 1) → 0    // ters
+    countOdds(0, 4) → 2    // 1, 3
+
+repeatString(s, n)
+  Ne: s'yi n kez yan yana yaz.
+  Dön: string. n < 1 ise ''. s boşsa sonuç da boş.
+  Yasak: String.repeat
+  Örnek:
+    repeatString('ab', 3) → 'ababab'
+    repeatString('x', 1)  → 'x'
+    repeatString('x', 0)  → ''
+    repeatString('x', -1) → ''
+    repeatString('', 5)   → ''
+
+absolute(n)
+  Ne: mutlak değer — işareti at, büyüklüğü bırak.
+  Dön: n negatifse -n, değilse n. 0 → 0.
+  Yasak: Math.abs
+  Örnek:
+    absolute(-4) → 4
+    absolute(4)  → 4
+    absolute(0)  → 0
+
+fizzBuzz(n)
+  Ne: 1'den n'ye (n DAHİL) her sayı için bir string üret, dizi dön.
+  Dön: string dizisi. n < 1 ise []
+  Her i için (sırayla, ilk eşleşen):
+    15'e bölünür → 'FizzBuzz'
+    3'e bölünür  → 'Fizz'
+    5'e bölünür  → 'Buzz'
+    hiçbiri      → String(i)   örn. '1'
+  Örnek:
+    fizzBuzz(0)      → []
+    fizzBuzz(-2)     → []
+    fizzBuzz(5)      → ['1', '2', 'Fizz', '4', 'Buzz']
+    fizzBuzz(15)[14] → 'FizzBuzz'   // 15
+    fizzBuzz(15)[2]  → 'Fizz'       // 3
+    fizzBuzz(15)[4]  → 'Buzz'       // 5
+  Tuzak: önce %3 bakarsan 15 'Fizz' olur — önce %15 bak.
+
+────────────────────────────────────────────────────────────────────────────────
+Kabul: npm run test:01 yeşil. 3 fonksiyonu ertesi gün bakmadan yeniden yaz.
+
+Takılınca (30 dk sonra, çözüm değil):
+- return unuttun mu?
+- max2 / clamp: iki if yeterli.
+- letterGrade: önce aralık dışı, sonra yüksek nottan aşağı.
+- fizzBuzz: önce %15 bak. Önce %3 bakarsan 15 'Fizz' olur.

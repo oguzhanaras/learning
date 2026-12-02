@@ -1,0 +1,14 @@
+{
+  "name": "learning",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:01": "node --test js/01-deger-akis/alistir.test.js",
+    "test:02": "node --test js/02-fonksiyon/alistir.test.js",
+    "test:03": "node --test js/03-dizi/alistir.test.js",
+    "test:04": "node --test js/04-obje-referans/alistir.test.js",
+    "test:05": "node --test js/05-dizi-islem/alistir.test.js",
+    "test:06": "node --test js/06-map-set-yigin/alistir.test.js"
+  }
+}

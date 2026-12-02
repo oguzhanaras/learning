@@ -1,0 +1,83 @@
+ADIM 04 — Obje ve referans
+Durum: Not Started
+Çalıştır: npm run test:04
+
+Bu adım Katman 2'nin kod hali. Bilgin var; şimdi yaz.
+Bu dosya yeter: sözdizimi + her fonksiyondan tam olarak ne isteniyor.
+Kod yok. Gövdeyi alistir.js'te sen yaz.
+
+Nasıl çalışır:
+
+- obj.x ve obj['x'] aynı kutu. yoksa undefined.
+- const b = a  → aynı adres. b.x = 2 yazınca a.x de 2.
+- primitive (sayı, string, boolean) kopyalanır; obje paylaşılır.
+- setClone YENİ obje döner, orijinali dokunmaz. Object.assign({}, obj) veya { ...obj }.
+- for...in prototipe de bakar. kendi anahtar: Object.keys(obj) veya hasOwnProperty.
+- JSON.stringify prototipe bakmaz (calisma.txt Konu 1) — gözlem testinde gör.
+
+────────────────────────────────────────────────────────────────────────────────
+İstenen
+
+get(obj, key)
+  Ne: objeden o anahtarın değeri.
+  Dön: obj[key]. yoksa undefined. 0 geçerli değerdir.
+  Örnek:
+    get({ x: 1 }, 'x') → 1
+    get({ x: 1 }, 'y') → undefined
+    get({ x: 0 }, 'x') → 0
+
+setClone(obj, key, value)
+  Ne: orijinale DOKUNMA. kopya al, kopyaya key = value yaz, kopyayı dön.
+  Dön: yeni obje. setClone(a, ...) !== a, a değişmemiş olsun.
+  Örnek:
+    a = { x: 1, y: 2 }
+    setClone(a, 'x', 9) → { x: 9, y: 2 }
+    a hâlâ { x: 1, y: 2 }
+
+keysManual(obj)
+  Ne: objenin KENDİ anahtarları (prototip değil).
+  Dön: string dizisi, sırası Object.keys ile aynı. boş obje → []
+  Object.keys serbest.
+  Örnek:
+    keysManual({ a: 1, b: 2 }) → ['a', 'b']
+    keysManual({})             → []
+
+countOwnKeys(obj)
+  Ne: kendi anahtar sayısı.
+  Dön: sayı.
+  Örnek:
+    countOwnKeys({ a: 1, b: 2 }) → 2
+    countOwnKeys({})             → 0
+
+mergeShallow(a, b)
+  Ne: iki objeyi sığ birleştir. yeni obje. b, a'nın ÜSTÜNE yazar (aynı anahtarda b kazanır).
+  a ve b değişmesin.
+  Örnek:
+    mergeShallow({ a: 1, b: 2 }, { b: 9, c: 3 }) → { a: 1, b: 9, c: 3 }
+
+shallowEqual(a, b)
+  Ne: kendi anahtarlar + değerler aynı mı (===). iç obje varsa ADRES aynı mı, içeriği değil.
+  Dön: true / false. anahtar sayısı farklıysa false.
+  Örnek:
+    shallowEqual({ a: 1 }, { a: 1 })             → true
+    shallowEqual({ a: 1 }, { a: 2 })             → false
+    shallowEqual({ a: 1 }, { a: 1, b: 2 })       → false
+    shallowEqual({}, {})                         → true
+    inner = { z: 1 }
+    shallowEqual({ inner }, { inner })           → true    // aynı adres
+    shallowEqual({ inner }, { inner: { z: 1 } }) → false   // içerik aynı, adres ayrı
+
+pickKeys(obj, keys)
+  Ne: sadece keys listesindeki anahtarları al, yeni obje. obj değişmesin.
+  objede OLMAYAN anahtar atlanır (sonuca undefined yazma).
+  Örnek:
+    pickKeys({ a: 1, b: 2, c: 3 }, ['a', 'c', 'z']) → { a: 1, c: 3 }
+    pickKeys(obj, []) → {}
+
+────────────────────────────────────────────────────────────────────────────────
+Kabul: test:04 yeşil. "neden a.x de 2 oldu"yu bellek cümlesiyle söylemek.
+
+Takılınca:
+- setClone: kopyayı ÖNCE al, sonra kopyaya yaz.
+- shallowEqual: anahtar sayısı farklıysa false. sonra her anahtara bak.
+- mergeShallow: { ...a, ...b }

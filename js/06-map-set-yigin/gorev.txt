@@ -1,0 +1,82 @@
+ADIM 06 — Map, Set, yığın, kuyruk
+Durum: Not Started
+Çalıştır: npm run test:06
+
+Katman 3'ün JS hali.
+Bu dosya yeter: sözdizimi + her fonksiyondan tam olarak ne isteniyor.
+Kod yok. Gövdeyi alistir.js'te sen yaz.
+
+Nasıl çalışır:
+
+- Set: tekrarsız koleksiyon. add / has / delete. new Set(arr). [...set] diziye çevirir.
+- Map: key → value. key obje de olabilir ({} key olarak === ile). set / get / has / delete.
+  düz obje key'i hep stringe çevirir — bu yüzden Map.
+- Stack (LIFO): push / pop sondan. call stack'in veri yapısı.
+- Queue (FIFO): enqueue sona, dequeue baştan. şimdilik array.shift — O(n), farkındasın yeter.
+  event loop kuyruğu bu şekil.
+- peek bak, çıkarma.
+
+────────────────────────────────────────────────────────────────────────────────
+İstenen
+
+uniqueSet(arr)
+  Ne: Set ile tekrarsız dizi. sıra ilk görülen.
+  Dön: dizi (Set değil).
+  Örnek:
+    uniqueSet([1, 2, 1, 3, 2]) → [1, 2, 3]
+    uniqueSet([])              → []
+
+frequency(arr)
+  Ne: her değer kaç kez geçti.
+  Dön: Map (düz obje değil). key = değer, value = adet. yoksa has false.
+  Örnek:
+    frequency(['a', 'b', 'a', 'a']) → Map: a→3, b→1, c yok
+    frequency([])                   → boş Map, size 0
+
+hasOverlap(a, b)
+  Ne: iki dizide ortak eleman var mı (en az bir tane).
+  Dön: true / false. biri boşsa false.
+  Örnek:
+    hasOverlap([1, 2, 3], [3, 4]) → true
+    hasOverlap([1, 2], [3, 4])    → false
+    hasOverlap([], [1])           → false
+    hasOverlap([1], [])           → false
+
+firstDuplicate(arr)
+  Ne: soldan sağa giderken, KENDİSİNDEN ÖNCE zaten görünmüş İLK eleman.
+  Dön: o eleman. hiç tekrar yoksa undefined.
+  Örnek:
+    firstDuplicate([1, 2, 3, 2, 1]) → 2          // 2, 1'den önce ikinci kez geliyor
+    firstDuplicate([1, 2, 3])       → undefined
+    firstDuplicate([])              → undefined
+    firstDuplicate(['a', 'b', 'a']) → 'a'
+
+Stack  (class, LIFO = last in first out — son giren ilk çıkar)
+  constructor()  boş yığın
+  push(x)        üste koy
+  pop()          üsttekini çıkar VE dön. boşsa undefined
+  peek()         üsttekine BAK, çıkarma. boşsa undefined
+  size()         kaç eleman, sayı
+  isEmpty()      hiç yok mu, true/false
+  Örnek:
+    yeni Stack → isEmpty true, size 0, pop/peek undefined
+    push 1, 2, 3 → size 3, peek 3
+    pop → 3, pop → 2, peek → 1, pop → 1, isEmpty true
+
+Queue  (class, FIFO = first in first out — ilk giren ilk çıkar)
+  constructor()  boş kuyruk
+  enqueue(x)     sona ekle
+  dequeue()      baştakini çıkar VE dön. boşsa undefined
+  peek()         baştakine BAK, çıkarma. boşsa undefined
+  size() / isEmpty()  Stack ile aynı anlam
+  Örnek:
+    enqueue a, b, c → size 3, peek 'a'
+    dequeue → 'a', dequeue → 'b', peek → 'c', dequeue → 'c', isEmpty true
+
+────────────────────────────────────────────────────────────────────────────────
+Kabul: test:06 yeşil. Stack ve Queue'yu boş dosyadan yazmak. Faz A biter.
+
+Takılınca:
+- firstDuplicate: gezerken Set'te varsa return et, yoksa add.
+- Stack pop: this.items.pop()
+- Queue dequeue: this.items.shift()
